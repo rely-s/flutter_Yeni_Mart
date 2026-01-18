@@ -234,7 +234,6 @@ class _MainPageState extends State<MainPage> {
       appBar: AppBar(
         elevation: 1,
         backgroundColor: Colors.white,
-        leading: const Icon(Icons.menu, color: Colors.black),
         title: const Text('Yeni Mart', style: TextStyle(color: Colors.black)),
         actions: [
           Stack(
@@ -276,6 +275,57 @@ class _MainPageState extends State<MainPage> {
             ],
           ),
         ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            UserAccountsDrawerHeader(
+              accountName: const Text("User Yeni Mart"),
+              accountEmail: const Text("user@yenimart.com"),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: Colors.white,
+                child: ClipOval(
+                  child: Image.asset('assets/logo.jpg', fit: BoxFit.cover),
+                ),
+              ),
+              decoration: const BoxDecoration(color: Colors.deepPurple),
+            ),
+
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Beranda'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.category),
+              title: const Text('Kategori'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.history),
+              title: const Text('Riwayat Transaksi'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.logout, color: Colors.red),
+              title: const Text('Logout', style: TextStyle(color: Colors.red)),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => LoginPage()),
+                );
+              },
+            ),
+          ],
+        ),
       ),
       body: Column(
         children: [
